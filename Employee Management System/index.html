@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EMS | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #030d12;
+      --surface:  #071820;
+      --card:     rgba(10, 30, 42, 0.85);
+      --accent:   #00c9a7;
+      --gold:     #f5a623;
+      --danger:   #ff5e78;
+      --text:     #e6f4f1;
+      --muted:    #5d8a8a;
+      --border:   rgba(0,201,167,0.18);
+      --glow:     rgba(0,201,167,0.25);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Animated aurora background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 10% 15%, rgba(0,201,167,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 70% at 90% 85%, rgba(245,166,35,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(0,100,80,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Dot grid */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(0,201,167,0.12) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    /* Floating blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 380px; height: 380px; background: rgba(0,201,167,0.07); top: -100px; left: -100px; }
+    .blob-2 { width: 300px; height: 300px; background: rgba(245,166,35,0.06); bottom: -80px; right: -80px; animation-delay: -4s; }
+    .blob-3 { width: 220px; height: 220px; background: rgba(0,150,120,0.05); top: 50%; left: 60%; animation-delay: -8s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.08); }
+    }
+
+    .login-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      padding: 24px;
+      animation: riseIn 0.9s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0,201,167,0.08);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 20px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .brand-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .brand h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 60%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px;
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.5),
+        0 0 0 1px rgba(255,255,255,0.03) inset,
+        0 1px 0 rgba(0,201,167,0.1) inset;
+    }
+
+    .card-header {
+      margin-bottom: 32px;
+    }
+
+    .card-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .alert {
+      background: rgba(255,94,120,0.1);
+      border: 1px solid rgba(255,94,120,0.25);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: var(--danger);
+      margin-bottom: 22px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .alert.show { display: flex; }
+
+    .form-group { margin-bottom: 22px; }
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 9px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .input-wrap { position: relative; }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      background: rgba(0,0,0,0.3);
+      border: 1.5px solid rgba(0,201,167,0.15);
+      border-radius: 14px;
+      padding: 15px 48px 15px 18px;
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.25s;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background: rgba(0,201,167,0.05);
+      box-shadow: 0 0 0 4px rgba(0,201,167,0.1);
+    }
+
+    input::placeholder { color: var(--muted); opacity: 0.5; }
+
+    .eye-btn {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 17px;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+    .eye-btn:hover { color: var(--accent); }
+
+    .err {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 7px;
+      display: none;
+      font-weight: 600;
+    }
+    .err.show { display: block; }
+
+    .btn-login {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #00c9a7, #00a886);
+      border: none;
+      border-radius: 14px;
+      color: #030d12;
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.25s;
+      box-shadow: 0 6px 28px rgba(0,201,167,0.3);
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(0,201,167,0.45);
+    }
+
+    .btn-login:active { transform: translateY(0); }
+    .btn-login:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    .demo-box {
+      margin-top: 24px;
+      padding: 14px 18px;
+      background: rgba(245,166,35,0.06);
+      border: 1px solid rgba(245,166,35,0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .demo-box .key-icon { font-size: 22px; }
+
+    .demo-box .creds { flex: 1; }
+    .demo-box .creds p { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .demo-box .creds span { font-size: 13px; color: var(--text); }
+    .demo-box .creds span strong { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="login-wrapper">
+    <div class="brand">
+      <div class="brand-badge">Admin Portal</div>
+      <h1>EMS Pro</h1>
+      <p>Employee Management System · Prodigy Infotech</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Sign in</h2>
+        <p>Enter your credentials to access the dashboard</p>
+      </div>
+
+      <div class="alert" id="loginAlert">⚠ Invalid credentials. Please try again.</div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <input type="text" id="username" placeholder="e.g. admin" autocomplete="off"/>
+        </div>
+        <div class="err" id="usernameErr">⚑ Username is required.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" placeholder="Enter your password"/>
+          <button class="eye-btn" id="togglePwd" type="button">👁</button>
+        </div>
+        <div class="err" id="passwordErr">⚑ Password is required.</div>
+      </div>
+
+      <button class="btn-login" id="loginBtn" onclick="handleLogin()">Sign In →</button>
+
+      <div class="demo-box">
+        <div class="key-icon">🔑</div>
+        <div class="creds">
+          <p>Demo Credentials</p>
+          <span><strong>admin</strong> &nbsp;/&nbsp; <strong>Admin@123</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('togglePwd').addEventListener('click', function() {
+      const p = document.getElementById('password');
+      p.type = p.type === 'password' ? 'text' : 'password';
+      this.textContent = p.type === 'password' ? '👁' : '🙈';
+    });
+
+    function handleLogin() {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      let ok = true;
+
+      document.getElementById('usernameErr').classList.remove('show');
+      document.getElementById('passwordErr').classList.remove('show');
+      document.getElementById('loginAlert').classList.remove('show');
+
+      if (!u) { document.getElementById('usernameErr').classList.add('show'); ok = false; }
+      if (!p) { document.getElementById('passwordErr').classList.add('show'); ok = false; }
+      if (!ok) return;
+
+      const btn = document.getElementById('loginBtn');
+      btn.textContent = 'Signing in…'; btn.disabled = true;
+
+      setTimeout(() => {
+        if (u === 'admin' && p === 'Admin@123') {
+          sessionStorage.setItem('ems_auth', 'true');
+          sessionStorage.setItem('ems_user', u);
+          window.location.href = 'dashboard.html';
+        } else {
+          document.getElementById('loginAlert').classList.add('show');
+          btn.textContent = 'Sign In →'; btn.disabled = false;
+        }
+      }, 900);
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+    if (sessionStorage.getItem('ems_auth') === 'true') window.location.href = 'dashboard.html';
+  </script>
+</body>
+</html>
